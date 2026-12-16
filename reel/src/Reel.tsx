@@ -18,7 +18,7 @@ const SEGS: Seg[] = [
   {from: 12.32, to: 14.88, zoom: [1.0, 1.1], origin: '45% 40%', caps: []}, // Hook A
   {from: 0.92, to: 5.64, zoom: [1.05, 1.15], origin: '44% 42%', caps: [
     ['Miren,', 0.92, 1.44], ['les hago un pequeño', 1.44, 2.18], ['CLOSE-UP', 2.18, 3.04, true],
-    ['para que puedan ver', 3.04, 4.16], ['cómo se mueve', 4.16, 5.22], ['EL TONO', 5.22, 5.64, true]]},
+    ['para que puedan ver', 3.04, 4.16], ['cómo se me ve', 4.16, 5.22], ['EL TONO', 5.22, 5.64, true]]},
   {from: 5.88, to: 9.26, zoom: [1.05, 1.09], origin: '50% 45%', whip: true, caps: [
     ['Este es', 5.88, 6.66], ['HIDRATANTE', 6.66, 7.46, true], ['MATE', 7.46, 7.84, true],
     ['en el tono', 7.84, 8.74], ['Nº 7', 8.74, 9.26, true]]},
