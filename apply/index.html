@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q045T65XQY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Q045T65XQY');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernkeep application</title>
+<meta name="claude:search" content="A step-by-step application form for a free small-business website from Fernkeep. Visitors answer one short screen at a time about their business, services, reviews, social links and style. Warm brand colours, serif headings and a progress bar, like a guided onboarding questionnaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Fernkeep brand: marigold, rose, sage, teal. Fraunces + Public Sans + Caveat */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#14201d);--card:light-dark(#ffffff,#1c2b27);--ink:light-dark(#1f2a27,#f3ede2);--soft:light-dark(#5d6b66,#b9c4bf);--line:light-dark(#e6dccb,#2f403b);--teal:light-dark(#1f6f6b,#6fc7c0);--marigold:#e8a33a;--rose:light-dark(#d9727a,#e8949a);--sage:light-dark(#dfe8dc,#253631)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 10px}
+.hand{font-family:Caveat,cursive;color:var(--rose);font-size:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff;padding:22px 16px 26px}
+header .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-size:24px;font-weight:600}
+.logo span{color:var(--marigold)}
+.bar{max-width:720px;margin:14px auto 0;height:8px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--marigold);transition:width .3s}
+.count{font-size:14px;opacity:.9}
+</style>
+<header>
+  <div class="in"><div class="logo">fern<span>keep</span></div><div class="count" id="count">Step 1</div></div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<style>
+main{max-width:720px;margin:-10px auto 40px;padding:0 16px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 22px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.step{display:none}.step.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:clamp(28px,5vw,40px)}
+.lead{color:var(--soft);margin:0 0 22px}
+label{display:block;font-weight:600;margin:18px 0 6px}
+label small{font-weight:400;color:var(--soft)}
+input,textarea,select{width:100%;font:16px "Public Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible,.chip:focus-within{outline:3px solid var(--marigold);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;min-height:0;cursor:pointer}
+.chip span{display:inline-block;padding:11px 16px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);min-height:44px}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.svc{background:var(--sage);border-radius:14px;padding:4px 14px 14px;margin-top:14px}
+.svc b{display:block;margin-top:12px;font-family:Fraunces,serif}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+button{font:600 16px "Public Sans",sans-serif;border:0;border-radius:99px;padding:14px 26px;min-height:48px;cursor:pointer}
+.next{background:var(--marigold);color:#1f2a27;margin-left:auto}
+.back{background:transparent;color:var(--soft);border:1.5px solid var(--line)}
+.err{color:var(--rose);font-weight:600;margin-top:12px;min-height:1px}
+.price{background:var(--sage);border-radius:14px;padding:16px 18px;margin:16px 0}
+.price strong{font-family:Fraunces,serif;font-size:22px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.check input{width:24px;min-height:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--teal)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;max-height:280px;overflow:auto;white-space:pre-wrap}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<main>
+<form id="f" novalidate>
+
+<section class="step on" data-step>
+  <p class="hand">Hi, I'm John 👋</p>
+  <h2>Let's build your website, free.</h2>
+  <p class="lead">This takes about 5 minutes. Answer what you can and skip what you don't know. I'll use your answers to design a site made just for your business.</p>
+  <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
+  <label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required>
+  <div class="row">
+    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="phone">Phone <small>(optional)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+  </div>
+</section>
+
+<section class="step" data-step>
+  <h2>What do you do?</h2>
+  <p class="lead">Pick what fits best.</p>
+  <div class="chips" id="types"></div>
+  <label for="type_other">Something else? <small>(optional)</small></label><input id="type_other" name="type_other">
+  <label for="oneliner">Describe your business in one sentence</label>
+  <textarea id="oneliner" name="oneliner" placeholder="e.g. I do natural lash extensions from my home studio in Leslieville." required></textarea>
+</section>
+
+<section class="step" data-step>
+  <h2>Where and when?</h2>
+  <label for="area">City or neighbourhood you serve</label><input id="area" name="area" placeholder="e.g. Toronto, Etobicoke, the GTA" required>
+  <label>How do clients get to you?</label>
+  <div class="chips" id="modes"></div>
+  <label for="address">Address to show on your site <small>(optional, leave blank to keep private)</small></label><input id="address" name="address" autocomplete="street-address">
+  <label for="hours">Hours <small>(optional)</small></label><input id="hours" name="hours" placeholder="e.g. Tue–Sat 10am–7pm, by appointment">
+</section>
+
+<section class="step" data-step>
+  <h2>Your top services</h2>
+  <p class="lead">List up to three. A price or "from $X" helps clients decide.</p>
+  <div id="svcs"></div>
+</section>
+
+<section class="step" data-step>
+  <h2>What makes you you?</h2>
+  <label for="different">Why do clients choose you over others?</label>
+  <textarea id="different" name="different" placeholder="e.g. 10 years' experience, I only use vegan products, appointments are never rushed."></textarea>
+  <label for="ideal">Who is your ideal client?</label>
+  <textarea id="ideal" name="ideal" placeholder="e.g. busy professionals who want low-maintenance lashes."></textarea>
+  <label for="story">Anything about your story you'd like on the site? <small>(optional)</small></label>
+  <textarea id="story" name="story"></textarea>
+</section>
+
+<section class="step" data-step>
+  <h2>Help people trust you</h2>
+  <p class="lead">Links to where you already show up online. Paste whatever you have.</p>
+  <label for="google">Google Business Profile link</label><input id="google" name="google" type="url" placeholder="https://g.page/...">
+  <div class="row">
+    <div><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@yourhandle"></div>
+    <div><label for="tiktok">TikTok</label><input id="tiktok" name="tiktok" placeholder="@yourhandle"></div>
+    <div><label for="facebook">Facebook</label><input id="facebook" name="facebook" placeholder="facebook.com/..."></div>
+    <div><label for="other_social">Other (YouTube, LinkedIn…)</label><input id="other_social" name="other_social"></div>
+  </div>
+  <label for="reviews">Paste 3–5 of your favourite reviews <small>(with the client's first name if you have it)</small></label>
+  <textarea id="reviews" name="reviews" placeholder="&quot;Best lashes I've ever had!&quot; – Sarah"></textarea>
+  <label for="reviews_link">Or a link to where your reviews live <small>(Google, Fresha, Yelp…)</small></label><input id="reviews_link" name="reviews_link" type="url">
+  <div class="row">
+    <div><label for="years">Years in business</label><input id="years" name="years" inputmode="numeric"></div>
+    <div><label for="clients">Roughly how many clients served?</label><input id="clients" name="clients" inputmode="numeric"></div>
+  </div>
+  <label for="creds">Certifications, awards or press <small>(optional)</small></label><input id="creds" name="creds">
+</section>
+
+<section class="step" data-step>
+  <h2>What should your site do?</h2>
+  <label>The main thing you want visitors to do</label>
+  <div class="chips" id="goals"></div>
+  <label for="booking">Booking link, if you have one <small>(Fresha, Square, Calendly, Vagaro…)</small></label><input id="booking" name="booking" type="url">
+  <label for="current_site">Current website or Linktree <small>(optional)</small></label><input id="current_site" name="current_site" type="url">
+  <label>Do you own a domain name (like yourbusiness.ca)?</label>
+  <div class="chips" id="domain"></div>
+  <label for="domain_name">If yes, what is it?</label><input id="domain_name" name="domain_name">
+</section>
+
+<section class="step" data-step>
+  <h2>The look and feel</h2>
+  <label>Pick up to two vibes</label>
+  <div class="chips" id="vibes"></div>
+  <label for="colours">Brand colours, if you have them <small>(optional)</small></label><input id="colours" name="colours" placeholder="e.g. blush pink and gold">
+  <label for="likes">2–3 websites you like the look of <small>(optional)</small></label><textarea id="likes" name="likes"></textarea>
+  <label for="photos">Link to your photos and logo</label>
+  <input id="photos" name="photos" type="url" placeholder="Google Drive, Dropbox or iCloud share link">
+  <p class="note">Share 5–15 photos of your work, your space and you. No photos yet? Leave it blank and we'll sort it out together.</p>
+</section>
+
+<section class="step" data-step>
+  <h2>Almost done</h2>
+  <div class="price"><strong>$0 to build.</strong><br>After launch, it's <b>$29/month</b> for hosting, edits and support. Cancel anytime. There are no other fees.</div>
+  <label class="check" for="ok_plan"><input type="checkbox" id="ok_plan" name="ok_plan" required> I understand the $29/month plan starts only when I approve my site and choose to launch it.</label>
+  <label class="check" for="ok_content"><input type="checkbox" id="ok_content" name="ok_content" required> I give Fernkeep permission to use the photos, reviews and public social content I've shared on my website.</label>
+  <label for="notes">Anything else I should know? <small>(optional)</small></label><textarea id="notes" name="notes"></textarea>
+  <p class="note">Your information is only used to build your website and contact you about it. We never sell or share it.</p>
+  <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+    <label for="company_website">Leave this empty</label><input id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+  </div>
+</section>
+
+<section class="step" data-step id="done">
+  <p class="hand">Thank you!</p>
+  <h2>Your application is in.</h2>
+  <p class="lead">I'll review your answers and send you a preview of your new website within a few days. If it's not right for you, no problem: there's nothing to pay.</p>
+  <div id="preview" hidden>
+    <p class="note">Preview mode: this page isn't connected to a form inbox yet, so nothing was sent. Here's the data it would send.</p>
+    <pre id="out"></pre>
+    <button type="button" class="back" id="copy">Copy answers</button>
+  </div>
+</section>
+
+<p class="err" id="err" role="alert"></p>
+<div class="nav" id="nav">
+  <button type="button" class="back" id="prev">Back</button>
+  <button type="submit" class="next" id="nextBtn">Next</button>
+</div>
+</form>
+</main>
+
+<script>
+{
+// Paste your Google Apps Script Web App URL here (ends in /exec).
+// Leave empty for preview mode.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbz39Oza26uocEzzPZgj5Tifdn0b2DbbY5POFjMtPGnKPFLOjRDstY_ivTJzz_ucssBU9g/exec";
+
+const chipSet = (id, name, items, type = "radio") =>
+  document.getElementById(id).innerHTML = items.map((t, i) =>
+    `<label class="chip" style="margin:0;font-weight:500"><input type="${type}" id="${name}_${i}" name="${name}" value="${t}"><span>${t}</span></label>`).join("");
+
+chipSet("types", "type", ["Lashes / brows", "Hair", "Nails", "Esthetics / skincare", "Makeup", "Fitness / yoga", "Wellness / massage", "Baking / food", "Photography", "Coaching", "Cleaning", "Other"]);
+chipSet("modes", "mode", ["My studio / shop", "I travel to clients", "Online", "A mix"], "checkbox");
+chipSet("goals", "goal", ["Book an appointment", "Call me", "Message me", "Buy online", "Send an enquiry"]);
+chipSet("domain", "has_domain", ["Yes", "No", "Not sure"]);
+chipSet("vibes", "vibe", ["Soft and warm", "Bold", "Luxury", "Minimal", "Playful", "Earthy"], "checkbox");
+
+document.getElementById("svcs").innerHTML = [1, 2, 3].map(n => `
+  <div class="svc"><b>Service ${n}</b>
+    <div class="row">
+      <div><label for="svc${n}_name">Name</label><input id="svc${n}_name" name="svc${n}_name"></div>
+      <div><label for="svc${n}_price">Price</label><input id="svc${n}_price" name="svc${n}_price" placeholder="from $80"></div>
+    </div>
+    <label for="svc${n}_desc">Short description</label><input id="svc${n}_desc" name="svc${n}_desc">
+  </div>`).join("");
+
+const f = document.getElementById("f");
+const steps = [...f.querySelectorAll("[data-step]")];
+const last = steps.length - 2; // final question step (the one before "done")
+let cur = 0;
+const $ = id => document.getElementById(id);
+
+const show = i => {
+  steps.forEach((s, k) => s.classList.toggle("on", k === i));
+  cur = i;
+  const isDone = i === steps.length - 1;
+  $("nav").hidden = isDone;
+  $("prev").style.visibility = i === 0 ? "hidden" : "visible";
+  $("nextBtn").textContent = i === last ? "Send application" : "Next";
+  $("count").textContent = isDone ? "Done" : `Step ${i + 1} of ${last + 1}`;
+  $("prog").style.width = (isDone ? 100 : (i / (last + 1)) * 100) + "%";
+  $("err").textContent = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+const valid = () => {
+  const bad = [...steps[cur].querySelectorAll("[required]")].find(e =>
+    e.type === "checkbox" ? !e.checked : !e.value.trim() || (e.type === "email" && !e.checkValidity()));
+  if (bad) {
+    $("err").textContent = bad.type === "checkbox" ? "Please tick both boxes to continue." :
+      bad.type === "email" ? "Please enter a valid email." : "Please fill in the highlighted question.";
+    bad.focus();
+    return false;
+  }
+  return true;
+};
+
+// Structured output, ready to hand to the AI page builder
+const collect = () => {
+  const fd = new FormData(f), g = k => (fd.get(k) || "").toString().trim(), all = k => fd.getAll(k);
+  return {
+    submitted_at: new Date().toLocaleString(),
+    contact: { name: g("name"), business: g("business"), email: g("email"), phone: g("phone") },
+    business: { type: all("type").concat(g("type_other") ? [g("type_other")] : []), one_liner: g("oneliner"),
+      area: g("area"), service_modes: all("mode"), address: g("address"), hours: g("hours"),
+      what_makes_different: g("different"), ideal_client: g("ideal"), story: g("story") },
+    services: [1, 2, 3].map(n => ({ name: g(`svc${n}_name`), price: g(`svc${n}_price`), description: g(`svc${n}_desc`) })).filter(s => s.name),
+    trust: { google_business: g("google"), instagram: g("instagram"), tiktok: g("tiktok"), facebook: g("facebook"),
+      other_social: g("other_social"), reviews: g("reviews"), reviews_link: g("reviews_link"),
+      years_in_business: g("years"), clients_served: g("clients"), credentials: g("creds") },
+    conversion: { primary_goal: g("goal"), booking_link: g("booking"), current_site: g("current_site"),
+      has_domain: g("has_domain"), domain: g("domain_name") },
+    style: { vibes: all("vibe").slice(0, 2), colours: g("colours"), sites_liked: g("likes"), photos_link: g("photos") },
+    consent: { plan_29_monthly: fd.has("ok_plan"), content_use: fd.has("ok_content") },
+    notes: g("notes"),
+    hp: g("company_website") // spam trap: real people leave this empty
+  };
+};
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valid()) return;
+  if (cur < last) return show(cur + 1);
+  const data = collect();
+  if (ENDPOINT) {
+    $("nextBtn").disabled = true; $("nextBtn").textContent = "Sending…";
+    try {
+      // Sent as plain text so Google Apps Script accepts it without a CORS preflight
+      const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) });
+      const res = await r.json().catch(() => ({ ok: r.ok }));
+      if (!r.ok || res.ok === false) throw 0;
+    } catch {
+      $("err").textContent = "Something went wrong sending your application. Please try again.";
+      $("nextBtn").disabled = false; $("nextBtn").textContent = "Send application";
+      return;
+    }
+  } else {
+    $("out").textContent = JSON.stringify(data, null, 2);
+    $("preview").hidden = false;
+  }
+  if (ENDPOINT && window.gtag) gtag("event", "generate_lead", { form: "fernkeep_apply" });
+  show(steps.length - 1);
+  f.reset();
+});
+
+$("prev").addEventListener("click", () => cur > 0 && show(cur - 1));
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("out").textContent); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Select the text above to copy"; }
+});
+// limit vibes to two
+f.addEventListener("change", e => {
+  if (e.target.name === "vibe" && f.querySelectorAll('input[name="vibe"]:checked').length > 2) e.target.checked = false;
+});
+show(0);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
