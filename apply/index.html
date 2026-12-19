@@ -78,6 +78,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 .margin::before{content:"✎ "}
 .assure{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:4px;font-size:15px;color:var(--soft)}
 .assure li::before{content:"✓  ";color:var(--teal);font-weight:700}
+.how{margin:14px 0 16px;padding-left:22px;display:grid;gap:8px;font-size:15px}
 .sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .lead+.sub{border-top:0;padding-top:0;margin-top:6px}
 </style>
@@ -87,26 +88,17 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 <section class="step on" data-step>
   <p class="hand">Hi, I'm John 👋</p>
   <h2>Let's build your website, free.</h2>
-  <p class="lead">4 short pages, about 4 minutes. There are no wrong answers.</p>
+  <p class="lead">4 short pages, about 4 minutes. Start by tapping a few answers below.</p>
+  <ol class="how">
+    <li><b>Tell me about your business</b> (no personal details until the last page)</li>
+    <li><b>I design your website</b> and send you a preview within a few days</li>
+    <li><b>Launch only if you love it.</b> $0 to build, then $29/month if you go live. Cancel anytime.</li>
+  </ol>
   <ul class="assure">
-    <li>Free to build, no card needed</li>
-    <li>Nothing technical, just tell me about your business</li>
-    <li>Skip anything that doesn't apply to you</li>
+    <li>No card needed</li>
+    <li>Nothing technical, skip anything that doesn't apply</li>
     <li>A real person (me!) reads every answer</li>
   </ul>
-  <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
-  <label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required>
-  <div class="row">
-    <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-    <div><label for="phone">Phone <small>(optional)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-  </div>
-  <p class="margin">This is how I'll reach you to show you your free website design. No spam, ever.</p>
-</section>
-
-<section class="step" data-step>
-  <p class="eyebrow">The basics</p>
-  <h2>About your business</h2>
-  <p class="lead">So your site fits exactly what you do.</p>
   <h3 class="sub">What you do</h3>
   <label>Type of business</label>
   <div class="chips" id="types"></div>
@@ -121,13 +113,6 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <div class="chips" id="modes"></div>
   <label for="address">Business address <small>(optional, leave blank to keep private)</small></label><input id="address" name="address" autocomplete="street-address">
   <label for="hours">Hours <small>(optional)</small></label><input id="hours" name="hours" placeholder="e.g. Tue–Sat, 10am–7pm">
-
-  <h3 class="sub">Your current website</h3>
-  <p class="note">If you already have one, I'll look at it so your new design keeps what works and fixes what doesn't.</p>
-  <label for="current_site">Do you have a website or Linktree now? Paste the link <small>(optional)</small></label><input id="current_site" name="current_site" type="url" placeholder="https://">
-  <label>Do you own a domain name (like yourbusiness.ca)?</label>
-  <div class="chips" id="domain"></div>
-  <div id="domainWrap" hidden><label for="domain_name">What is it?</label><input id="domain_name" name="domain_name" placeholder="e.g. yourbusiness.ca"></div>
 </section>
 
 <section class="step" data-step>
@@ -165,9 +150,16 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 </section>
 
 <section class="step" data-step>
-  <p class="eyebrow">Almost there</p>
-  <h2>Your website &amp; finishing up</h2>
-  <p class="lead">Last page. Then I start designing.</p>
+  <p class="eyebrow">The fun part</p>
+  <h2>Your website</h2>
+  <p class="lead">How it should look and what it should do.</p>
+  <h3 class="sub">Your current website</h3>
+  <p class="note">If you already have one, I'll look at it so your new design keeps what works and fixes what doesn't.</p>
+  <label for="current_site">Do you have a website or Linktree now? Paste the link <small>(optional)</small></label><input id="current_site" name="current_site" type="url" placeholder="https://">
+  <label>Do you own a domain name (like yourbusiness.ca)?</label>
+  <div class="chips" id="domain"></div>
+  <div id="domainWrap" hidden><label for="domain_name">What is it?</label><input id="domain_name" name="domain_name" placeholder="e.g. yourbusiness.ca"></div>
+
   <h3 class="sub">What the site should do</h3>
   <label>Main thing you want visitors to do</label>
   <div class="chips" id="goals"></div>
@@ -183,6 +175,16 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <input id="photos" name="photos" type="url" placeholder="Google Drive or Dropbox link">
   <p class="note">No photos yet? Leave it blank and we'll sort it out together.</p>
   <label for="story">Anything about your story for the site? <small>(optional)</small></label><textarea id="story" name="story"></textarea>
+</section>
+
+<section class="step" data-step>
+  <p class="eyebrow">Last step</p>
+  <h2>Where should I send your free design?</h2>
+  <p class="lead">I'll email you a preview of your new website within a few days.</p>
+  <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
+  <label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required>
+  <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+  <p class="margin">Only used to send you your design. No spam, ever.</p>
 
   <h3 class="sub">The plan</h3>
   <div class="price"><strong>$0 to build.</strong><br>After launch, it's <b>$29/month</b> for hosting, edits and support. Cancel anytime. There are no other fees.</div>
@@ -245,19 +247,8 @@ const steps = [...f.querySelectorAll("[data-step]")];
 const last = steps.length - 2; // final question step (the one before "done")
 let cur = 0;
 const $ = id => document.getElementById(id);
-// One ID per visitor, so step 1 and the final answers land on the same sheet row
+// One ID per visitor
 const leadId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
-let started = false;
-const saveStarted = () => {
-  if (started || !ENDPOINT) return;
-  started = true;
-  const fd = new FormData(f), g = k => (fd.get(k) || "").toString().trim();
-  fetch(ENDPOINT, { method: "POST", body: JSON.stringify({
-    stage: "started", lead_id: leadId,
-    contact: { name: g("name"), business: g("business"), email: g("email"), phone: g("phone") },
-    hp: g("company_website")
-  }) }).catch(() => { started = false; });
-};
 
 const show = i => {
   steps.forEach((s, k) => s.classList.toggle("on", k === i));
@@ -265,7 +256,7 @@ const show = i => {
   const isDone = i === steps.length - 1;
   $("nav").hidden = isDone;
   $("prev").style.visibility = i === 0 ? "hidden" : "visible";
-  $("nextBtn").textContent = i === last ? "Send application" : "Next";
+  $("nextBtn").textContent = i === last ? "Send my free design" : "Next";
   $("count").textContent = isDone ? "Done" : `Step ${i + 1} of ${last + 1}`;
   $("prog").style.width = (isDone ? 100 : ((i + 1) / (last + 1)) * 100) + "%";
   $("err").textContent = "";
@@ -297,7 +288,7 @@ const collect = () => {
   return {
     stage: "complete", lead_id: leadId,
     submitted_at: new Date().toLocaleString(),
-    contact: { name: g("name"), business: g("business"), email: g("email"), phone: g("phone") },
+    contact: { name: g("name"), business: g("business"), email: g("email") },
     business: { type: all("type").concat(g("type_other") ? [g("type_other")] : []), one_liner: g("oneliner"),
       area: g("area"), service_modes: all("mode"), address: g("address"), hours: g("hours"),
       what_makes_different: g("different"), ideal_client: g("ideal"), story: g("story") },
@@ -320,7 +311,6 @@ f.addEventListener("submit", async e => {
   // Tracks every Next / Send tap, and whether a required question stopped them
   if (window.gtag) gtag("event", "form_next_click", { step_number: cur + 1, passed: ok ? "yes" : "no", missing: ok ? "" : $("err").textContent });
   if (!ok) return;
-  if (cur === 0) saveStarted();
   if (cur < last) return show(cur + 1);
   const data = collect();
   if (ENDPOINT) {
@@ -332,7 +322,7 @@ f.addEventListener("submit", async e => {
       if (!r.ok || res.ok === false) throw 0;
     } catch {
       $("err").textContent = "Something went wrong sending your application. Please try again.";
-      $("nextBtn").disabled = false; $("nextBtn").textContent = "Send application";
+      $("nextBtn").disabled = false; $("nextBtn").textContent = "Send my free design";
       return;
     }
   } else {
