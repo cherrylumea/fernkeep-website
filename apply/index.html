@@ -226,6 +226,19 @@ const steps = [...f.querySelectorAll("[data-step]")];
 const last = steps.length - 2; // final question step (the one before "done")
 let cur = 0;
 const $ = id => document.getElementById(id);
+// One ID per visitor, so step 1 and the final answers land on the same sheet row
+const leadId = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
+let started = false;
+const saveStarted = () => {
+  if (started || !ENDPOINT) return;
+  started = true;
+  const fd = new FormData(f), g = k => (fd.get(k) || "").toString().trim();
+  fetch(ENDPOINT, { method: "POST", body: JSON.stringify({
+    stage: "started", lead_id: leadId,
+    contact: { name: g("name"), business: g("business"), email: g("email"), phone: g("phone") },
+    hp: g("company_website")
+  }) }).catch(() => { started = false; });
+};
 
 const show = i => {
   steps.forEach((s, k) => s.classList.toggle("on", k === i));
@@ -256,6 +269,7 @@ const valid = () => {
 const collect = () => {
   const fd = new FormData(f), g = k => (fd.get(k) || "").toString().trim(), all = k => fd.getAll(k);
   return {
+    stage: "complete", lead_id: leadId,
     submitted_at: new Date().toLocaleString(),
     contact: { name: g("name"), business: g("business"), email: g("email"), phone: g("phone") },
     business: { type: all("type").concat(g("type_other") ? [g("type_other")] : []), one_liner: g("oneliner"),
@@ -277,6 +291,7 @@ const collect = () => {
 f.addEventListener("submit", async e => {
   e.preventDefault();
   if (!valid()) return;
+  if (cur === 0) saveStarted();
   if (cur < last) return show(cur + 1);
   const data = collect();
   if (ENDPOINT) {
