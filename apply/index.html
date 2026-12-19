@@ -125,7 +125,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <label for="current_site">Do you have a website or Linktree now? Paste the link <small>(optional)</small></label><input id="current_site" name="current_site" type="url" placeholder="https://">
   <label>Do you own a domain name (like yourbusiness.ca)?</label>
   <div class="chips" id="domain"></div>
-  <label for="domain_name">If yes, what is it?</label><input id="domain_name" name="domain_name">
+  <div id="domainWrap" hidden><label for="domain_name">What is it?</label><input id="domain_name" name="domain_name" placeholder="e.g. yourbusiness.ca"></div>
 </section>
 
 <section class="step" data-step>
@@ -279,9 +279,11 @@ const valid = () => {
   const bad = [...steps[cur].querySelectorAll("[required]")].find(e =>
     e.type === "checkbox" ? !e.checked : !e.value.trim() || (e.type === "email" && !e.checkValidity()));
   if (bad) {
+    const q = (bad.labels?.[0]?.textContent || "").replace(/\(.*?\)/g, "").trim();
     $("err").textContent = bad.type === "checkbox" ? "Please tick both boxes to continue." :
-      bad.type === "email" ? "Please enter a valid email." : "Please fill in the highlighted question.";
-    bad.focus();
+      bad.type === "email" ? "Please enter a valid email." : `Please answer: "${q}"`;
+    bad.scrollIntoView({ behavior: "smooth", block: "center" });
+    bad.focus({ preventScroll: true });
     return false;
   }
   return true;
@@ -345,6 +347,7 @@ $("copy").addEventListener("click", async () => {
 // limit vibes to two
 f.addEventListener("change", e => {
   if (e.target.name === "type") $("otherWrap").hidden = !$("type_11").checked;
+  if (e.target.name === "has_domain") $("domainWrap").hidden = !$("has_domain_0").checked;
   if (e.target.name === "vibe" && f.querySelectorAll('input[name="vibe"]:checked').length > 2) e.target.checked = false;
 });
 show(0);
