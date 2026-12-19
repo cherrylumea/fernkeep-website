@@ -251,6 +251,11 @@ const show = i => {
   $("prog").style.width = (isDone ? 100 : (i / (last + 1)) * 100) + "%";
   $("err").textContent = "";
   window.scrollTo({ top: 0, behavior: "smooth" });
+  // Funnel tracking: which step each visitor reaches (Google Analytics)
+  if (window.gtag && !isDone) {
+    const name = steps[i].querySelector("h2")?.textContent || "";
+    gtag("event", "form_step", { step_number: i + 1, step_name: name });
+  }
 };
 
 const valid = () => {
