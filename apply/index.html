@@ -316,7 +316,10 @@ const collect = () => {
 
 f.addEventListener("submit", async e => {
   e.preventDefault();
-  if (!valid()) return;
+  const ok = valid();
+  // Tracks every Next / Send tap, and whether a required question stopped them
+  if (window.gtag) gtag("event", "form_next_click", { step_number: cur + 1, passed: ok ? "yes" : "no", missing: ok ? "" : $("err").textContent });
+  if (!ok) return;
   if (cur === 0) saveStarted();
   if (cur < last) return show(cur + 1);
   const data = collect();
