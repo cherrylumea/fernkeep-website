@@ -76,7 +76,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 .eyebrow{font-family:Caveat,cursive;color:var(--rose);font-size:22px;margin:0 0 2px}
 .margin{font-family:Caveat,cursive;font-size:21px;line-height:1.3;color:light-dark(#4f6247,#b9cdb0);background:var(--sage);border-radius:14px;padding:10px 16px;margin:18px 0 4px}
 .margin::before{content:"✎ "}
-.assure{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px}
+.assure{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:4px;font-size:15px;color:var(--soft)}
 .assure li::before{content:"✓  ";color:var(--teal);font-weight:700}
 .sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .lead+.sub{border-top:0;padding-top:0;margin-top:6px}
@@ -105,13 +105,13 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 <section class="step" data-step>
   <p class="eyebrow">The basics</p>
   <h2>About your business</h2>
-  <p class="lead">The basics, so your site fits what you do.</p>
+  <p class="lead">So your site fits exactly what you do.</p>
   <h3 class="sub">What you do</h3>
   <label>Type of business</label>
   <div class="chips" id="types"></div>
   <div id="otherWrap" hidden><label for="type_other">Tell us what you do</label><input id="type_other" name="type_other"></div>
   <label for="oneliner">Describe it in one sentence <small>(optional)</small></label>
-  <input id="oneliner" name="oneliner" placeholder="e.g. Natural lash extensions from my home studio in Leslieville.">
+  <input id="oneliner" name="oneliner" placeholder="e.g. Lash extensions in Leslieville">
   <p class="margin">No need to sound fancy. Write it like you'd tell a friend.</p>
 
   <h3 class="sub">Where you work</h3>
@@ -119,7 +119,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <label>How do clients get to you?</label>
   <div class="chips" id="modes"></div>
   <label for="address">Business address <small>(optional, leave blank to keep private)</small></label><input id="address" name="address" autocomplete="street-address">
-  <label for="hours">Hours <small>(optional)</small></label><input id="hours" name="hours" placeholder="e.g. Tue–Sat 10am–7pm, by appointment">
+  <label for="hours">Hours <small>(optional)</small></label><input id="hours" name="hours" placeholder="e.g. Tue–Sat, 10am–7pm">
 
   <h3 class="sub">Your current website</h3>
   <label for="current_site">Do you have a website or Linktree now? Paste the link <small>(optional)</small></label><input id="current_site" name="current_site" type="url" placeholder="https://">
@@ -176,9 +176,9 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <div class="chips" id="vibes"></div>
   <label for="colours">Brand colours <small>(optional)</small></label><input id="colours" name="colours" placeholder="e.g. blush pink and gold">
   <label for="likes">Websites you like the look of <small>(optional)</small></label><input id="likes" name="likes">
-  <label for="dislikes">Anything you'd rather we leave out? <small>(optional)</small></label><input id="dislikes" name="dislikes" placeholder="e.g. nothing too bright, no stock photos of strangers">
+  <label for="dislikes">Anything you'd rather we leave out? <small>(optional)</small></label><input id="dislikes" name="dislikes" placeholder="e.g. nothing too bright">
   <label for="photos">Link to your photos and logo <small>(optional)</small></label>
-  <input id="photos" name="photos" type="url" placeholder="Google Drive, Dropbox or iCloud share link">
+  <input id="photos" name="photos" type="url" placeholder="Google Drive or Dropbox link">
   <p class="note">No photos yet? Leave it blank and we'll sort it out together.</p>
   <label for="story">Anything about your story for the site? <small>(optional)</small></label><textarea id="story" name="story"></textarea>
 
@@ -186,7 +186,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <div class="price"><strong>$0 to build.</strong><br>After launch, it's <b>$29/month</b> for hosting, edits and support. Cancel anytime. There are no other fees.</div>
   <label class="check" for="ok_plan"><input type="checkbox" id="ok_plan" name="ok_plan" required> I understand the $29/month plan starts only when I approve my site and choose to launch it.</label>
   <label class="check" for="ok_content"><input type="checkbox" id="ok_content" name="ok_content" required> I give Fernkeep permission to use the photos, reviews and public social content I've shared on my website.</label>
-  <label for="notes">Anything else I should know? <small>(optional)</small></label><textarea id="notes" name="notes"></textarea>
+  <label for="notes">Anything else I should know? <small>(optional)</small></label><input id="notes" name="notes">
   <p class="note">Your information is only used to build your website and contact you about it. We never sell or share it.</p>
   <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
     <label for="company_website">Leave this empty</label><input id="company_website" name="company_website" tabindex="-1" autocomplete="off">
@@ -265,7 +265,7 @@ const show = i => {
   $("prev").style.visibility = i === 0 ? "hidden" : "visible";
   $("nextBtn").textContent = i === last ? "Send application" : "Next";
   $("count").textContent = isDone ? "Done" : `Step ${i + 1} of ${last + 1}`;
-  $("prog").style.width = (isDone ? 100 : (i / (last + 1)) * 100) + "%";
+  $("prog").style.width = (isDone ? 100 : ((i + 1) / (last + 1)) * 100) + "%";
   $("err").textContent = "";
   window.scrollTo({ top: 0, behavior: "smooth" });
   // Funnel tracking: which step each visitor reaches (Google Analytics)
@@ -337,6 +337,7 @@ f.addEventListener("submit", async e => {
   if (ENDPOINT && window.gtag) gtag("event", "generate_lead", { form: "fernkeep_apply" });
   show(steps.length - 1);
   f.reset();
+  $("otherWrap").hidden = $("domainWrap").hidden = true;
 });
 
 $("prev").addEventListener("click", () => cur > 0 && show(cur - 1));
