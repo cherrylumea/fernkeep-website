@@ -73,6 +73,8 @@ button{font:600 16px "Public Sans",sans-serif;border:0;border-radius:99px;paddin
 .check input{width:24px;min-height:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--teal)}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;max-height:280px;overflow:auto;white-space:pre-wrap}
 .note{font-size:14px;color:var(--soft)}
+.sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.lead+.sub{border-top:0;padding-top:0;margin-top:6px}
 </style>
 <main>
 <form id="f" novalidate>
@@ -80,7 +82,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 <section class="step on" data-step>
   <p class="hand">Hi, I'm John 👋</p>
   <h2>Let's build your website, free.</h2>
-  <p class="lead">This takes about 5 minutes. Answer what you can and skip what you don't know. I'll use your answers to design a site made just for your business.</p>
+  <p class="lead">4 short pages, about 4 minutes. Answer what you can and skip what you don't know.</p>
   <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
   <label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required>
   <div class="row">
@@ -91,82 +93,78 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 
 <section class="step" data-step>
   <h2>About your business</h2>
-  <p class="lead">What kind of business do you run? Pick what fits best.</p>
+  <p class="lead">The basics, so your site fits what you do.</p>
+  <h3 class="sub">What you do</h3>
+  <label>Type of business</label>
   <div class="chips" id="types"></div>
-  <label for="type_other">Something else? <small>(optional)</small></label><input id="type_other" name="type_other">
-  <label for="oneliner">Describe your business in one sentence</label>
-  <textarea id="oneliner" name="oneliner" placeholder="e.g. I do natural lash extensions from my home studio in Leslieville." required></textarea>
-</section>
+  <div id="otherWrap" hidden><label for="type_other">Tell us what you do</label><input id="type_other" name="type_other"></div>
+  <label for="oneliner">Describe it in one sentence <small>(optional)</small></label>
+  <input id="oneliner" name="oneliner" placeholder="e.g. Natural lash extensions from my home studio in Leslieville.">
 
-<section class="step" data-step>
-  <h2>Where and when?</h2>
+  <h3 class="sub">Where you work</h3>
   <label for="area">City or neighbourhood you serve</label><input id="area" name="area" placeholder="e.g. Toronto, Etobicoke, the GTA" required>
   <label>How do clients get to you?</label>
   <div class="chips" id="modes"></div>
-  <label for="address">Address to show on your site <small>(optional, leave blank to keep private)</small></label><input id="address" name="address" autocomplete="street-address">
+  <label for="address">Business address <small>(optional, leave blank to keep private)</small></label><input id="address" name="address" autocomplete="street-address">
   <label for="hours">Hours <small>(optional)</small></label><input id="hours" name="hours" placeholder="e.g. Tue–Sat 10am–7pm, by appointment">
-</section>
 
-<section class="step" data-step>
-  <h2>Your top services</h2>
-  <p class="lead">List up to three. A price or "from $X" helps clients decide.</p>
-  <div id="svcs"></div>
-</section>
-
-<section class="step" data-step>
-  <h2>What makes you you?</h2>
-  <label for="different">Why do clients choose you over others?</label>
-  <textarea id="different" name="different" placeholder="e.g. 10 years' experience, I only use vegan products, appointments are never rushed."></textarea>
-  <label for="ideal">Who is your ideal client?</label>
-  <textarea id="ideal" name="ideal" placeholder="e.g. busy professionals who want low-maintenance lashes."></textarea>
-  <label for="story">Anything about your story you'd like on the site? <small>(optional)</small></label>
-  <textarea id="story" name="story"></textarea>
-</section>
-
-<section class="step" data-step>
-  <h2>Help people trust you</h2>
-  <p class="lead">Links to where you already show up online. Paste whatever you have.</p>
-  <label for="google">Google Business Profile link</label><input id="google" name="google" type="url" placeholder="https://g.page/...">
-  <div class="row">
-    <div><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@yourhandle"></div>
-    <div><label for="tiktok">TikTok</label><input id="tiktok" name="tiktok" placeholder="@yourhandle"></div>
-    <div><label for="facebook">Facebook</label><input id="facebook" name="facebook" placeholder="facebook.com/..."></div>
-    <div><label for="other_social">Other (YouTube, LinkedIn…)</label><input id="other_social" name="other_social"></div>
-  </div>
-  <label for="reviews">Paste 3–5 of your favourite reviews <small>(with the client's first name if you have it)</small></label>
-  <textarea id="reviews" name="reviews" placeholder="&quot;Best lashes I've ever had!&quot; – Sarah"></textarea>
-  <label for="reviews_link">Or a link to where your reviews live <small>(Google, Fresha, Yelp…)</small></label><input id="reviews_link" name="reviews_link" type="url">
-  <div class="row">
-    <div><label for="years">Years in business</label><input id="years" name="years" inputmode="numeric"></div>
-    <div><label for="clients">Roughly how many clients served?</label><input id="clients" name="clients" inputmode="numeric"></div>
-  </div>
-  <label for="creds">Certifications, awards or press <small>(optional)</small></label><input id="creds" name="creds">
-</section>
-
-<section class="step" data-step>
-  <h2>What should your site do?</h2>
-  <label>The main thing you want visitors to do</label>
-  <div class="chips" id="goals"></div>
-  <label for="booking">Booking link, if you have one <small>(Fresha, Square, Calendly, Vagaro…)</small></label><input id="booking" name="booking" type="url">
-  <label for="current_site">Current website or Linktree <small>(optional)</small></label><input id="current_site" name="current_site" type="url">
+  <h3 class="sub">Your current website</h3>
+  <label for="current_site">Do you have a website or Linktree now? Paste the link <small>(optional)</small></label><input id="current_site" name="current_site" type="url" placeholder="https://">
   <label>Do you own a domain name (like yourbusiness.ca)?</label>
   <div class="chips" id="domain"></div>
   <label for="domain_name">If yes, what is it?</label><input id="domain_name" name="domain_name">
 </section>
 
 <section class="step" data-step>
-  <h2>The look and feel</h2>
-  <label>Pick up to two vibes</label>
-  <div class="chips" id="vibes"></div>
-  <label for="colours">Brand colours, if you have them <small>(optional)</small></label><input id="colours" name="colours" placeholder="e.g. blush pink and gold">
-  <label for="likes">2–3 websites you like the look of <small>(optional)</small></label><textarea id="likes" name="likes"></textarea>
-  <label for="photos">Link to your photos and logo</label>
-  <input id="photos" name="photos" type="url" placeholder="Google Drive, Dropbox or iCloud share link">
-  <p class="note">Share 5–15 photos of your work, your space and you. No photos yet? Leave it blank and we'll sort it out together.</p>
+  <h2>Your services &amp; reputation</h2>
+  <p class="lead">What you offer, and where people already find and trust you.</p>
+  <h3 class="sub">Top services</h3>
+  <p class="note">Up to three. A price or "from $X" helps clients decide.</p>
+  <div id="svcs"></div>
+
+  <h3 class="sub">What makes you different</h3>
+  <label for="different">Why do clients choose you? <small>(optional)</small></label>
+  <textarea id="different" name="different" placeholder="e.g. 10 years' experience, vegan products, appointments never rushed."></textarea>
+  <label for="ideal">Your ideal client <small>(optional)</small></label>
+  <input id="ideal" name="ideal" placeholder="e.g. busy professionals who want low-maintenance lashes.">
+
+  <h3 class="sub">Where you show up online</h3>
+  <label for="google">Google Business Profile link</label><input id="google" name="google" type="url" placeholder="https://g.page/...">
+  <div class="row">
+    <div><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@yourhandle"></div>
+    <div><label for="tiktok">TikTok</label><input id="tiktok" name="tiktok" placeholder="@yourhandle"></div>
+    <div><label for="facebook">Facebook</label><input id="facebook" name="facebook" placeholder="facebook.com/..."></div>
+    <div><label for="other_social">Other</label><input id="other_social" name="other_social" placeholder="YouTube, LinkedIn…"></div>
+  </div>
+  <label for="reviews_link">Where your reviews live <small>(Google, Fresha, Yelp…)</small></label><input id="reviews_link" name="reviews_link" type="url">
+  <label for="reviews">Or paste 2–3 favourite reviews <small>(optional)</small></label>
+  <textarea id="reviews" name="reviews" placeholder="&quot;Best lashes I've ever had!&quot; – Sarah"></textarea>
+  <div class="row">
+    <div><label for="years">Years in business</label><input id="years" name="years" inputmode="numeric"></div>
+    <div><label for="clients">Clients served (roughly)</label><input id="clients" name="clients" inputmode="numeric"></div>
+  </div>
+  <label for="creds">Certifications, awards or press <small>(optional)</small></label><input id="creds" name="creds">
 </section>
 
 <section class="step" data-step>
-  <h2>Almost done</h2>
+  <h2>Your website &amp; finishing up</h2>
+  <p class="lead">Last page. Then I start designing.</p>
+  <h3 class="sub">What the site should do</h3>
+  <label>Main thing you want visitors to do</label>
+  <div class="chips" id="goals"></div>
+  <label for="booking">Booking link, if you have one <small>(Fresha, Square, Calendly…)</small></label><input id="booking" name="booking" type="url">
+
+  <h3 class="sub">Look &amp; feel</h3>
+  <label>Pick up to two vibes</label>
+  <div class="chips" id="vibes"></div>
+  <label for="colours">Brand colours <small>(optional)</small></label><input id="colours" name="colours" placeholder="e.g. blush pink and gold">
+  <label for="likes">Websites you like the look of <small>(optional)</small></label><input id="likes" name="likes">
+  <label for="photos">Link to your photos and logo <small>(optional)</small></label>
+  <input id="photos" name="photos" type="url" placeholder="Google Drive, Dropbox or iCloud share link">
+  <p class="note">No photos yet? Leave it blank and we'll sort it out together.</p>
+  <label for="story">Anything about your story for the site? <small>(optional)</small></label><textarea id="story" name="story"></textarea>
+
+  <h3 class="sub">The plan</h3>
   <div class="price"><strong>$0 to build.</strong><br>After launch, it's <b>$29/month</b> for hosting, edits and support. Cancel anytime. There are no other fees.</div>
   <label class="check" for="ok_plan"><input type="checkbox" id="ok_plan" name="ok_plan" required> I understand the $29/month plan starts only when I approve my site and choose to launch it.</label>
   <label class="check" for="ok_content"><input type="checkbox" id="ok_content" name="ok_content" required> I give Fernkeep permission to use the photos, reviews and public social content I've shared on my website.</label>
@@ -327,6 +325,7 @@ $("copy").addEventListener("click", async () => {
 });
 // limit vibes to two
 f.addEventListener("change", e => {
+  if (e.target.name === "type") $("otherWrap").hidden = !$("type_11").checked;
   if (e.target.name === "vibe" && f.querySelectorAll('input[name="vibe"]:checked').length > 2) e.target.checked = false;
 });
 show(0);
