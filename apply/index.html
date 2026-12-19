@@ -73,6 +73,11 @@ button{font:600 16px "Public Sans",sans-serif;border:0;border-radius:99px;paddin
 .check input{width:24px;min-height:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--teal)}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;max-height:280px;overflow:auto;white-space:pre-wrap}
 .note{font-size:14px;color:var(--soft)}
+.eyebrow{font-family:Caveat,cursive;color:var(--rose);font-size:22px;margin:0 0 2px}
+.margin{font-family:Caveat,cursive;font-size:21px;line-height:1.3;color:light-dark(#4f6247,#b9cdb0);background:var(--sage);border-radius:14px;padding:10px 16px;margin:18px 0 4px}
+.margin::before{content:"✎ "}
+.assure{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px}
+.assure li::before{content:"✓  ";color:var(--teal);font-weight:700}
 .sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .lead+.sub{border-top:0;padding-top:0;margin-top:6px}
 </style>
@@ -82,7 +87,13 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 <section class="step on" data-step>
   <p class="hand">Hi, I'm John 👋</p>
   <h2>Let's build your website, free.</h2>
-  <p class="lead">4 short pages, about 4 minutes. Answer what you can and skip what you don't know.</p>
+  <p class="lead">4 short pages, about 4 minutes. There are no wrong answers.</p>
+  <ul class="assure">
+    <li>Free to build, no card needed</li>
+    <li>Nothing technical, just tell me about your business</li>
+    <li>Skip anything that doesn't apply to you</li>
+    <li>A real person (me!) reads every answer</li>
+  </ul>
   <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
   <label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required>
   <div class="row">
@@ -92,6 +103,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 </section>
 
 <section class="step" data-step>
+  <p class="eyebrow">The basics</p>
   <h2>About your business</h2>
   <p class="lead">The basics, so your site fits what you do.</p>
   <h3 class="sub">What you do</h3>
@@ -100,6 +112,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <div id="otherWrap" hidden><label for="type_other">Tell us what you do</label><input id="type_other" name="type_other"></div>
   <label for="oneliner">Describe it in one sentence <small>(optional)</small></label>
   <input id="oneliner" name="oneliner" placeholder="e.g. Natural lash extensions from my home studio in Leslieville.">
+  <p class="margin">No need to sound fancy. Write it like you'd tell a friend.</p>
 
   <h3 class="sub">Where you work</h3>
   <label for="area">City or neighbourhood you serve</label><input id="area" name="area" placeholder="e.g. Toronto, Etobicoke, the GTA" required>
@@ -116,6 +129,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 </section>
 
 <section class="step" data-step>
+  <p class="eyebrow">Building trust</p>
   <h2>Your services &amp; reputation</h2>
   <p class="lead">What you offer, and where people already find and trust you.</p>
   <h3 class="sub">Top services</h3>
@@ -140,13 +154,16 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <label for="reviews">Or paste 2–3 favourite reviews <small>(optional)</small></label>
   <textarea id="reviews" name="reviews" placeholder="&quot;Best lashes I've ever had!&quot; – Sarah"></textarea>
   <div class="row">
-    <div><label for="years">Years in business</label><input id="years" name="years" inputmode="numeric"></div>
+    <div><label for="years">Years in business</label><input id="years" name="years" placeholder="e.g. 3, or just starting"></div>
     <div><label for="clients">Clients served (roughly)</label><input id="clients" name="clients" inputmode="numeric"></div>
   </div>
   <label for="creds">Certifications, awards or press <small>(optional)</small></label><input id="creds" name="creds">
+  <label for="find_us">How do new clients usually find you today? <small>(optional)</small></label><input id="find_us" name="find_us" placeholder="e.g. word of mouth, Instagram, a sign in my window">
+  <p class="margin">Even "I just started" is a great answer. Everyone starts somewhere.</p>
 </section>
 
 <section class="step" data-step>
+  <p class="eyebrow">Almost there</p>
   <h2>Your website &amp; finishing up</h2>
   <p class="lead">Last page. Then I start designing.</p>
   <h3 class="sub">What the site should do</h3>
@@ -159,6 +176,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
   <div class="chips" id="vibes"></div>
   <label for="colours">Brand colours <small>(optional)</small></label><input id="colours" name="colours" placeholder="e.g. blush pink and gold">
   <label for="likes">Websites you like the look of <small>(optional)</small></label><input id="likes" name="likes">
+  <label for="dislikes">Anything you'd rather we leave out? <small>(optional)</small></label><input id="dislikes" name="dislikes" placeholder="e.g. nothing too bright, no stock photos of strangers">
   <label for="photos">Link to your photos and logo <small>(optional)</small></label>
   <input id="photos" name="photos" type="url" placeholder="Google Drive, Dropbox or iCloud share link">
   <p class="note">No photos yet? Leave it blank and we'll sort it out together.</p>
@@ -178,7 +196,8 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 <section class="step" data-step id="done">
   <p class="hand">Thank you!</p>
   <h2>Your application is in.</h2>
-  <p class="lead">I'll review your answers and send you a preview of your new website within a few days. If it's not right for you, no problem: there's nothing to pay.</p>
+  <p class="lead">I read every word, and I'm already getting ideas. I'll send you a preview of your new website within a few days. If it's not right for you, no problem: there's nothing to pay.</p>
+  <p class="hand" style="color:var(--teal)">Talk soon, John</p>
   <div id="preview" hidden>
     <p class="note">Preview mode: this page isn't connected to a form inbox yet, so nothing was sent. Here's the data it would send.</p>
     <pre id="out"></pre>
@@ -281,10 +300,10 @@ const collect = () => {
     services: [1, 2, 3].map(n => ({ name: g(`svc${n}_name`), price: g(`svc${n}_price`), description: g(`svc${n}_desc`) })).filter(s => s.name),
     trust: { google_business: g("google"), instagram: g("instagram"), tiktok: g("tiktok"), facebook: g("facebook"),
       other_social: g("other_social"), reviews: g("reviews"), reviews_link: g("reviews_link"),
-      years_in_business: g("years"), clients_served: g("clients"), credentials: g("creds") },
+      years_in_business: g("years"), clients_served: g("clients"), credentials: g("creds"), how_clients_find_you: g("find_us") },
     conversion: { primary_goal: g("goal"), booking_link: g("booking"), current_site: g("current_site"),
       has_domain: g("has_domain"), domain: g("domain_name") },
-    style: { vibes: all("vibe").slice(0, 2), colours: g("colours"), sites_liked: g("likes"), photos_link: g("photos") },
+    style: { vibes: all("vibe").slice(0, 2), colours: g("colours"), sites_liked: g("likes"), leave_out: g("dislikes"), photos_link: g("photos") },
     consent: { plan_29_monthly: fd.has("ok_plan"), content_use: fd.has("ok_content") },
     notes: g("notes"),
     hp: g("company_website") // spam trap: real people leave this empty
