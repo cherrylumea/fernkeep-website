@@ -138,3 +138,69 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:.75rem}
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.06)}
 .mobile-bar .btn{width:100%}
 @media (min-width:48rem){.mobile-bar{display:none}}
+
+/* ===== v2: warm "room with the light on" look + light motion ===== */
+body{background:#f7f1ea;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.site-header{background:rgba(255,253,250,.88);backdrop-filter:blur(8px);transition:box-shadow .3s}
+.site-header.scrolled{box-shadow:0 6px 20px rgba(60,40,30,.08)}
+
+/* Hero: drifting light + floating circles (pure CSS, no images) */
+.hero{position:relative;overflow:hidden;padding:4rem 0 3.5rem;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:linear-gradient(120deg,#f6dcd8,#f4e8d8 40%,#dfe8dd 75%,#f6dcd8);background-size:300% 300%;animation:drift 28s ease-in-out infinite alternate}
+.orb{position:absolute;border-radius:50%;z-index:-1;mix-blend-mode:multiply;opacity:.55;will-change:transform}
+.orb.o1{width:22rem;height:22rem;background:#eab7b3;right:-4rem;top:-3rem;animation:float 18s ease-in-out infinite}
+.orb.o2{width:16rem;height:16rem;background:#bcd0bf;right:8rem;top:6rem;animation:float 22s ease-in-out infinite reverse}
+.orb.o3{width:9rem;height:9rem;background:#f0d5ae;right:2rem;bottom:-2rem;animation:float 15s ease-in-out infinite}
+@keyframes drift{to{background-position:100% 50%}}
+@keyframes float{50%{transform:translate(-1.5rem,1.2rem) scale(1.04)}}
+.hero h1{max-width:20ch}
+.hero .btn-primary::after{content:"→";transition:transform .25s}
+.hero .btn-primary:hover::after{transform:translateX(4px)}
+
+/* Scroll reveal (class added by JS only when motion is OK, so no-JS shows everything) */
+.js-motion .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js-motion .reveal.in{opacity:1;transform:none}
+
+/* Team portraits */
+.team-strip img{border-radius:12px;width:100%;aspect-ratio:4/5;transition:transform .5s,box-shadow .5s}
+.team-strip a{display:block;border-radius:12px;overflow:hidden}
+.team-strip a:hover img,.team-strip a:focus-visible img{transform:scale(1.04);box-shadow:0 14px 30px rgba(60,40,30,.15)}
+.team-strip li{text-align:left;background:#fffdf9;border-radius:14px;padding:.6rem .6rem .9rem;border:1px solid var(--line)}
+.team-strip .name{font-family:var(--serif);font-size:1.1rem;margin-top:.5rem}
+
+/* Concern cards as paper notes */
+#help .grid-4 a.card{background:#fffaf2;border-color:#eadfce;box-shadow:0 2px 0 #eadfce,0 8px 18px rgba(80,55,30,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .35s}
+#help .grid-4 a.card:nth-child(odd){transform:rotate(-1.2deg)} #help .grid-4 a.card:nth-child(even){transform:rotate(1deg)}
+#help .grid-4 a.card:nth-child(3n){background:#eef2ea} #help .grid-4 a.card:nth-child(4n){background:#f8e9e4}
+#help .grid-4 a.card:hover,#help .grid-4 a.card:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:0 16px 30px rgba(80,55,30,.12);background:#fff}
+
+/* Culture cards: jewel tones */
+.culture .card{color:#fff;border:0;position:relative;overflow:hidden;min-height:13rem;transition:transform .4s}
+.culture .card p,.culture .card h3{color:#fff}
+.culture .card .more{color:#ffe9c7}
+.culture .card::after{content:"";position:absolute;right:-30%;bottom:-40%;width:80%;aspect-ratio:1;border-radius:50%;border:18px solid rgba(255,255,255,.08);transition:transform .6s}
+.culture .card:hover{transform:translateY(-6px)} .culture .card:hover::after{transform:scale(1.25)}
+.culture .c1{background:#7a4a1c}.culture .c2{background:#1f5a5a}.culture .c3{background:#5b2c4f}.culture .c4{background:#3f5d4f}
+
+/* Winding path for steps (SVG drawn on scroll) */
+.path-wrap{position:relative}
+.path-svg{display:none}
+@media (min-width:48rem){.path-svg{display:block;position:absolute;left:0;right:0;top:-1.1rem;width:100%;height:3rem;pointer-events:none}}
+.path-svg path{fill:none;stroke:#a5524f;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--p,1)}
+.steps li{position:relative;z-index:1}
+
+/* Fees rows and count-free hover */
+tbody tr{transition:background .25s} tbody tr:hover{background:#fbf4ec}
+/* Credentials as a quiet colophon */
+.colophon{font-variant:small-caps;letter-spacing:.04em}
+
+/* Footer dusk */
+.site-footer{background:linear-gradient(#3a2c26,#2a201c)}
+.crisis{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.crisis .big{display:grid;gap:.75rem;margin-top:1rem}
+@media (min-width:40rem){.crisis .big{grid-template-columns:repeat(4,1fr)}}
+.crisis .big a{display:block;text-decoration:none;background:rgba(255,255,255,.07);border-radius:12px;padding:1rem;color:#fff;transition:background .25s}
+.crisis .big a:hover{background:rgba(255,255,255,.14)}
+.crisis .big strong{display:block;font-family:var(--serif);font-size:1.7rem;color:#ffd9d2}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
